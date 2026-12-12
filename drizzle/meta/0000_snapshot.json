@@ -1,0 +1,79 @@
+{
+  "version": "6",
+  "dialect": "sqlite",
+  "id": "4794ceb5-ec7d-40f1-b71b-e518f34dda5a",
+  "prevId": "00000000-0000-0000-0000-000000000000",
+  "tables": {
+    "broadcasts": {
+      "name": "broadcasts",
+      "columns": {
+        "id": {
+          "name": "id",
+          "type": "integer",
+          "primaryKey": true,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "payload": {
+          "name": "payload",
+          "type": "text",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "depth": {
+          "name": "depth",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        },
+        "received": {
+          "name": "received",
+          "type": "integer",
+          "primaryKey": false,
+          "notNull": true,
+          "autoincrement": false
+        }
+      },
+      "indexes": {
+        "broadcasts_payload_unique": {
+          "name": "broadcasts_payload_unique",
+          "columns": [
+            "payload"
+          ],
+          "isUnique": true
+        },
+        "broadcasts_open": {
+          "name": "broadcasts_open",
+          "columns": [
+            "id"
+          ],
+          "isUnique": false,
+          "where": "\"broadcasts\".\"depth\" < 8"
+        },
+        "broadcasts_received": {
+          "name": "broadcasts_received",
+          "columns": [
+            "received"
+          ],
+          "isUnique": false
+        }
+      },
+      "foreignKeys": {},
+      "compositePrimaryKeys": {},
+      "uniqueConstraints": {},
+      "checkConstraints": {}
+    }
+  },
+  "views": {},
+  "enums": {},
+  "_meta": {
+    "schemas": {},
+    "tables": {},
+    "columns": {}
+  },
+  "internal": {
+    "indexes": {}
+  }
+}

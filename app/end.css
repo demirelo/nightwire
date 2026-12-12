@@ -1,0 +1,97 @@
+.livebox .waitingtitle {
+  font: 700 24px/1.3 var(--mono);
+  margin-top: 10px;
+}
+.livebox > p {
+  max-width: 380px;
+  line-height: 1.45;
+  margin: 20px auto 8px;
+}
+.livebox .fine {
+  font-size: 14px;
+  color: #d1cde2;
+  margin-top: 13px;
+}
+.livebox .bigicon {
+  width: 58px;
+  height: 58px;
+  color: #ffae7a;
+  margin: 12px auto;
+}
+.passbox {
+  border: 1px dashed #ffffff42;
+  background: #0e0c18aa;
+  border-radius: 12px;
+  margin: 16px 0;
+  padding: 12px;
+  text-align: center;
+}
+.passbox strong {
+  font: 700 28px var(--mono);
+  color: #ffd5a9;
+  letter-spacing: 0.1em;
+}
+.passbox > div {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+}
+.passbox button {
+  min-height: 38px;
+  font-size: 14px;
+}
+.passbox input {
+  width: 100%;
+  font-size: 16px;
+}
+.livebox .score .dots {
+  justify-content: center;
+  margin: 20px 0;
+}
+.livebox .bigtime small {
+  font-size: 0.46em;
+}
+.livebox .after {
+  margin-top: 22px;
+  font-size: 15px;
+  color: #ffd0a9;
+}
+.livebox .after button {
+  min-height: 35px;
+}
+.livebox .after button:disabled {
+  opacity: 0.95;
+}
+.livebox > .controls {
+  margin-top: 20px;
+}
+@media (max-width: 400px) {
+  .livebox > .controls button {
+    font-size: 14px;
+    gap: 5px;
+  }
+  .livebox .dials {
+    font-size: 10px;
+  }
+  .encounter nav {
+    gap: 14px;
+  }
+  .encounter nav button {
+    gap: 4px;
+    font-size: 13px;
+  }
+}
+@media (max-width: 355px) {
+  .livebox > .controls button svg,
+  .encounter nav button svg {
+    display: none;
+  }
+}
+
+.livebox .score .dots {
+  width: 134px;
+  margin: 20px auto 12px;
+}
+.livebox .score .dots i {
+  flex: 1;
+}
