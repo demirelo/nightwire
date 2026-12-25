@@ -1,6 +1,6 @@
 'use client'
 
-import { useEffect, useState, useRef, type CSSProperties, type ReactNode } from 'react'
+import { useEffect, useEffectEvent, useState, useRef, type CSSProperties, type ReactNode } from 'react'
 import {
   Radio,
   Volume2,
@@ -226,6 +226,7 @@ export default function Game({ back }: { back?: () => void }) {
     [backup, setBackup] = useState('')
   const [stationTick, setStationTick] = useState(0)
   const [sideB, setSideB] = useState(false)
+  const [callSign, setCallSign] = useState('')
   const { notes, station, stamps } = current,
     n = notes.length,
     code = encode(current),
@@ -304,8 +305,23 @@ export default function Game({ back }: { back?: () => void }) {
       history.replaceState(null, '', location.pathname + location.search + (via ? '#' + encode(s) : ''))
     } catch {}
   }
+  const openHash = useEffectEvent(() => {
+    if (!location.hash) {
+      receive(start(0), false)
+      return
+    }
+    const sig = parseCode(location.hash)
+    if (sig) receive(sig)
+    else {
+      setEntry(location.hash.substring(1, 40))
+      setPopup('enter')
+      setError('That signal code is incomplete. Check it and try again.')
+    }
+  })
   useEffect(() => {
     const clean = mountCity(city.current!)
+    // The server cannot read this state, so set it once after hydration.
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setOnline(/^https?:$/.test(location.protocol))
     player.current = random(256)
     if (player.current === 157) player.current = 158
@@ -317,20 +333,9 @@ export default function Game({ back }: { back?: () => void }) {
       setQuiet(mute)
       tone().muted = mute
     } catch {}
+    setCallSign(alias(player.current))
     setBook(getTapes())
-    const hash = () => {
-      if (!location.hash) {
-        receive(start(0), false)
-        return
-      }
-      const sig = parseCode(location.hash)
-      if (sig) receive(sig)
-      else {
-        setEntry(location.hash.substring(1, 40))
-        setPopup('enter')
-        setError('That signal code is incomplete. Check it and try again.')
-      }
-    }
+    const hash = () => openHash()
     hash()
     window.addEventListener('hashchange', hash)
     return () => {
@@ -344,6 +349,7 @@ export default function Game({ back }: { back?: () => void }) {
   useEffect(() => {
     if (popup !== 'board' && popup !== 'branch') return
     if (!online) {
+      // eslint-disable-next-line react-hooks/set-state-in-effect
       setBusy(false)
       return
     }
@@ -862,7 +868,7 @@ export default function Game({ back }: { back?: () => void }) {
               </p>
               <p className="dim">
                 Turn the dial for a different sound. You can use keys 1 to 4 and play on mute. Each browser
-                gets a random call sign. Yours is {alias(player.current)}.
+                gets a random call sign. Yours is {callSign}.
               </p>
               <button className="go" onClick={() => show(null)}>
                 Got it
