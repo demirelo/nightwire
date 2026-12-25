@@ -32,8 +32,11 @@ Open http://127.0.0.1:5296/ in two separate browser windows. Select **Find someo
 
 ## Run the checks
 
+Run `npm test` after installing dependencies. It needs no server and takes about two seconds. Run `npm run lint` and `npm run typecheck` before you commit.
+
 - Run `node check-tapes.cjs` after installing dependencies to test all 320 friend tapes and compatibility with the older codes.
-- Run `node check-live.mjs` with the local server on port 5296. It creates temporary local rooms and checks simultaneous joins, hidden choices, timing, rematches and exits. It takes just over one minute.
+- Run `node check-live.mjs` with the local server on port 5296. It creates temporary local rooms and checks simultaneous joins, hidden choices, timing, rematches and exits. It takes just over one minute. `npm test` runs the same check against an in-memory database and skips the waits.
+- `tests/server.test.cjs` checks expired rooms, matching, refused requests and the broadcast board. `tests/in-process.cjs` holds the test database and clock.
 
 ## Play without a server
 
